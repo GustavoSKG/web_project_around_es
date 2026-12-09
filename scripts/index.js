@@ -1,3 +1,5 @@
+import {hasInvalidInput, toggleButtonState, setEventListeners,showInputError, hideInputError, popupForms} from "./validate.js";
+
 const initialCards = [
     {
         name: "Valle de Yosemite",
@@ -32,10 +34,6 @@ const initialCards = [
 ];
 
 
-initialCards.forEach(function(card){
-    console.log(card);
-});
-
 const profileEditButton = document.querySelector(".profile__edit-button");
 const editPopUpModal = document.querySelector("#edit-popup");
 const popupCloseButton = editPopUpModal.querySelector(".popup__close");
@@ -62,6 +60,11 @@ let formElement = editPopUpModal.querySelector("#edit-profile-form");
 let cardNameInput = addNewCardModal.querySelector(".popup__input_type_card-name");
 let cardImageUrlInput = addNewCardModal.querySelector(".popup__input_type_url");
 let cardFormElement = addNewCardModal.querySelector("#new-card-form");
+
+
+// popup
+const popups = document.querySelectorAll(".popup");
+
 
 //Popup functions
 
@@ -162,3 +165,32 @@ profileAddCardButton.addEventListener("click", handleAddCardModal);
 popupCardCloseButton.addEventListener("click", () => closeModal(addNewCardModal));
 cardFormElement.addEventListener('submit', handleCardFormSubmit);
 
+
+
+
+setEventListeners();
+
+// Click outside functions
+
+function handleOverlayClick(evt){
+    if(evt.target === evt.currentTarget){
+        closeModal(evt.currentTarget);
+    }
+};
+
+popups.forEach((popup) => {
+  popup.addEventListener("mousedown", handleOverlayClick);
+});
+    
+// Esc function
+
+function handleEscClose(evt){
+    if(evt.key === "Escape"){
+        const openedPopup = document.querySelector(".popup_is-opened");
+        if(openedPopup) {
+            closeModal(openedPopup);
+        }
+    }
+};
+
+document.addEventListener("keydown", handleEscClose);

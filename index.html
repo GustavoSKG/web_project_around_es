@@ -72,20 +72,34 @@
             type="button"
           ></button>
           <h3 class="popup__title">Editar perfil</h3>
-          <form class="popup__form" id="edit-profile-form">
+          <form class="popup__form" id="edit-profile-form" novalidate>
+            <label class="popup__field">
             <input
               class="popup__input popup__input_type_name"
               name="name"
+              id="nameProfile"
               placeholder="Nombre"
               type="text"
+              minlength="2"
+              maxlength="40"
+              required
             />
+            <span class="nameProfile-error popup__error"></span>
+            </label>
+            <label class="popup__field">
             <input
               class="popup__input popup__input_type_description"
               name="description"
               placeholder="Acerca de mí"
               type="text"
+              minlength="2"
+              maxlength="200"
+              id="descriptionProfile"
+              required
             />
-            <button class="button popup__button" type="submit">Guardar</button>
+            <span class="descriptionProfile-error popup__error"></span>
+            </label>
+            <button class="button popup__button" type="submit" disabled>Guardar</button>
           </form>
         </div>
       </div>
@@ -97,22 +111,32 @@
             type="button"
           ></button>
           <h3 class="popup__title">Nuevo lugar</h3>
-          <form class="popup__form" id="new-card-form">
+          <form class="popup__form" id="new-card-form" novalidate>
+            <label class="popup__field">
             <input
               class="popup__input popup__input_type_card-name"
               name="place-name"
               placeholder="Título"
               required
               type="text"
+              minlength="2"
+              maxlength="30"
+              id="nameCard"
             />
+            <span class="nameCard-error popup__error"></span>
+            </label>
+            <label class="popup__field">
             <input
               class="popup__input popup__input_type_url"
               name="link"
               placeholder="Enlace a la imagen"
               required
               type="url"
+              id="imageUrl"
             />
-            <button class="button popup__button" type="submit">Crear</button>
+             <span class="imageUrl-error popup__error"></span>
+             </label>
+            <button class="button popup__button" type="submit" disabled>Crear</button>
           </form>
         </div>
       </div>
@@ -128,6 +152,6 @@
         </div>
       </div>
     </div>
-    <script src="./scripts/index.js"></script>
+    <script type="module" src="./scripts/index.js"></script>
   </body>
 </html>
