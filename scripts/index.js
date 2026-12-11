@@ -1,4 +1,4 @@
-import {hasInvalidInput, toggleButtonState, setEventListeners,showInputError, hideInputError, popupForms} from "./validate.js";
+import {setEventListeners} from "./validate.js";
 
 const initialCards = [
     {
@@ -45,8 +45,6 @@ const addNewCardModal = document.querySelector("#new-card-popup");
 const popupCardCloseButton = addNewCardModal.querySelector(".popup__close");
 const cardsTemplate = document.querySelector("#cardTemplate").content.querySelector(".card");
 const cardsContainer = document.querySelector(".cards__list");
-const cardTitle = cardsTemplate.querySelector(".card__title");
-const cardImageUrl = cardsTemplate.querySelector(".card__image");
 //Image pop up
 const openImageModal = document.querySelector("#image-popup");
 const closeImageModalButton = openImageModal.querySelector(".popup__close");
@@ -59,10 +57,9 @@ let formElement = editPopUpModal.querySelector("#edit-profile-form");
 //input new cards
 let cardNameInput = addNewCardModal.querySelector(".popup__input_type_card-name");
 let cardImageUrlInput = addNewCardModal.querySelector(".popup__input_type_url");
-let cardFormElement = addNewCardModal.querySelector("#new-card-form");
-
-
-// popup
+const cardFormElement = addNewCardModal.querySelector("#new-card-form");
+// popup 
+const popupForms = document.querySelectorAll(".popup__form");
 const popups = document.querySelectorAll(".popup");
 
 
@@ -97,7 +94,6 @@ function handleProfileFormSubmit(evt){
     profileTitle.textContent = nameValue,
     profileDescription.textContent = jobValue;
     closeModal(editPopUpModal);
-    evt.target.reset();
 };
 
 profileEditButton.addEventListener("click", handleOpenEditModal);
@@ -106,7 +102,7 @@ formElement.addEventListener('submit', handleProfileFormSubmit);
 
 //Add New Card Functions
 
-function getCardElement(name = "Sin título", link = "./images/placeholder.jpg"){
+function getCardElement(name, link){
     const cardElement = cardsTemplate.cloneNode(true);
     const cardTitle = cardElement.querySelector(".card__title");
     const cardImage = cardElement.querySelector(".card__image");
@@ -139,14 +135,12 @@ initialCards.forEach((card) => {
     renderCard(card.name, card.link, cardsContainer);
 });
 
-function fillCardForm(){
-    cardNameInput.value = cardTitle.textContent;
-    cardImageUrlInput.value = cardImageUrl.textContent;
-};
-
 function handleAddCardModal(evt){
     evt.preventDefault();
-    fillCardForm();
+    cardFormElement.reset();
+    const inputs = cardFormElement.querySelectorAll(".popup__input");
+    const button = cardFormElement.querySelector(".popup__button");
+    toggleButtonState(inputs, button);
     openModal(addNewCardModal);
 };
 
@@ -154,21 +148,50 @@ function handleCardFormSubmit(evt) {
     evt.preventDefault();
     const nameValue = cardNameInput.value;
     const linkValue = cardImageUrlInput.value;   
+    
     renderCard(nameValue, linkValue, cardsContainer);
     closeModal(addNewCardModal);
     evt.target.reset(); 
 };
-
 
 closeImageModalButton.addEventListener("click", () => closeModal(openImageModal));
 profileAddCardButton.addEventListener("click", handleAddCardModal);
 popupCardCloseButton.addEventListener("click", () => closeModal(addNewCardModal));
 cardFormElement.addEventListener('submit', handleCardFormSubmit);
 
+//Input vallidation functions
 
+function showInputError(element, errorMessage) {
+  const form = element.closest(".popup__form");
+  const errorElement = form.querySelector(`.${element.id}-error`);
+  element.classList.add("popup__input_type_error");
+  errorElement.textContent = errorMessage;
+  errorElement.classList.add("popup__error_visible");
+}
 
+function hideInputError(element) {
+  const form = element.closest(".popup__form");
+  const errorElement = form.querySelector(`.${element.id}-error`);
+  element.classList.remove("popup__input_type_error");
+  errorElement.classList.remove("popup__error_visible");
+  errorElement.textContent = "";
+}
 
-setEventListeners();
+function hasInvalidInput(inputList) {
+  return Array.from(inputList).some((input) => {
+    return !input.validity.valid;
+  });
+}
+
+function toggleButtonState(inputList, buttonElement) {
+  buttonElement.disabled = hasInvalidInput(inputList);
+}
+
+setEventListeners(popupForms, {
+  showInputError,
+  hideInputError,
+  toggleButtonState,
+});
 
 // Click outside functions
 
